@@ -9,7 +9,7 @@ import { HeaderTicker } from "@/components/ui/HeaderTicker";
 const NAV_ITEMS = [
   { label: "HOME", href: "/" },
   { label: "PROJECTS", href: "/projects" },
-  { label: "CODING", href: "/coding" },
+  { label: "CREDENTIALS", href: "/coding" },
   { label: "RESUME", href: "/resume" },
   { label: "★", href: "https://github.com/meh-akshaya/portfolio", external: true },
 ];
@@ -107,7 +107,7 @@ export function Header() {
           })}
         </nav>
       </div>
-      <HeaderTicker hideBottomBorder />
+      {pathname === "/" && <HeaderTicker hideBottomBorder />}
     </header>
   );
 }

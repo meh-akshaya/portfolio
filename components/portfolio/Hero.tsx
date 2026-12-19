@@ -101,7 +101,7 @@ export function Hero() {
             href="/coding"
             className="group relative inline-flex items-center gap-3 border border-transparent px-5 py-4 text-nav text-[color:var(--color-muted-on-black)] transition-all duration-300 hover:text-[color:var(--color-ink-on-black)]"
           >
-            <span>VIEW CODING PROFILES</span>
+            <span>VIEW CREDENTIALS</span>
             <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity">
               &rarr;
             </span>

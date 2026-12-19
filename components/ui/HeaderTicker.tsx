@@ -2,6 +2,9 @@
 
 import styles from "./HeaderTicker.module.css";
 
+/** Single source of truth for one full ticker loop duration (ms). */
+export const TICKER_LOOP_MS = 52_000;
+
 /**
  * Editable header ticker items, displayed continuously right-to-left
  * separated by "||".
@@ -59,7 +62,10 @@ export function HeaderTicker({ className, hideBottomBorder }: HeaderTickerProps)
 
   return (
     <div className={classes} role="region" aria-label="Portfolio highlights">
-      <div className={styles.track}>
+      <div
+        className={styles.track}
+        style={{ animationDuration: `${TICKER_LOOP_MS}ms` }}
+      >
         <TickerGroup />
         <TickerGroup className={styles.duplicate} ariaHidden />
       </div>

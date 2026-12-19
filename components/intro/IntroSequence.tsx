@@ -39,6 +39,7 @@ export function IntroSequence({ children }: IntroSequenceProps) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [reducedMotion, setReducedMotion] = useState(false);
   const [skipped, setSkipped] = useState(false);
+  const [bgFaded, setBgFaded] = useState(false);
   const skipNameRef = useRef<(() => void) | null>(null);
   const router = useRouter();
 
@@ -48,6 +49,7 @@ export function IntroSequence({ children }: IntroSequenceProps) {
     }
     sessionStorage.removeItem(SESSION_KEY);
     setSkipped(false);
+    setBgFaded(false);
     setPhase("name");
   };
 
@@ -102,6 +104,7 @@ export function IntroSequence({ children }: IntroSequenceProps) {
       });
       if (sequenceController.signal.aborted) return;
 
+      setBgFaded(false);
       setPhase("tunnel");
     };
 
@@ -115,6 +118,13 @@ export function IntroSequence({ children }: IntroSequenceProps) {
     // Only kick off when entering the name/warning sequence — omit reducedMotion mid-flight
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNameOrWarning]);
+
+  // Fade the tunnel background out slowly ~4.5s after entering the landing screen
+  useEffect(() => {
+    if (phase !== "landing") return;
+    const t = window.setTimeout(() => setBgFaded(true), 4500);
+    return () => window.clearTimeout(t);
+  }, [phase]);
 
   // REVEALING -> DONE
   useEffect(() => {
@@ -182,6 +192,7 @@ export function IntroSequence({ children }: IntroSequenceProps) {
             <TunnelScene
               reducedMotion={reducedMotion}
               isBeatActive={phase === "landing" || phase === "revealing"}
+              isFadingOut={bgFaded}
               onComplete={
                 phase === "tunnel" ? () => setPhase("landing") : undefined
               }
@@ -189,7 +200,10 @@ export function IntroSequence({ children }: IntroSequenceProps) {
           )}
 
           {phase === "landing" && (
-            <LandingIntro onEnter={handleEnterPortfolio} onReplayIntro={handleReplayIntro} />
+            <LandingIntro
+              onEnter={handleEnterPortfolio}
+              onReplayIntro={handleReplayIntro}
+            />
           )}
         </motion.div>
       )}

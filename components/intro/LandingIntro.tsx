@@ -115,7 +115,7 @@ export function LandingIntro({ onEnter, onReplayIntro }: LandingIntroProps) {
             onClick={() => onEnter("/coding")}
             className="text-[color:var(--color-ink-secondary)] hover:text-white transition-colors"
           >
-            Coding
+            Credentials
           </button>
 
           <button

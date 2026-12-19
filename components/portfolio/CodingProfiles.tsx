@@ -37,12 +37,147 @@ interface CodeChefData {
   profileUrl?: string;
 }
 
+interface Certificate {
+  name: string;
+  learned: string;
+  issuer?: string;
+  url?: string;
+  image?: string;
+}
+
+/**
+ * Editable certificates list.
+ * Keep your top/featured credential(s) visible by default, and add the rest
+ * inside OTHER_CERTIFICATES so visitors can expand "Other Certificates".
+ */
+const FEATURED_CERTIFICATES: Certificate[] = [
+  {
+    name: "Microsoft Certified: Security Operations Analyst Associate (SC-200)",
+    issuer: "Microsoft",
+    url: "https://learn.microsoft.com/en-in/users/akshayaverma-1792/credentials/8a39beb04277494c?ref=https%3A%2F%2Fwww.linkedin.com%2F",
+    image: "/images/sc-200-certificate.jpg",
+    learned: "Threat hunting with KQL, incident response, Microsoft Sentinel & Defender XDR.",
+  },
+];
+
+const OTHER_CERTIFICATES: Certificate[] = [
+  {
+    name: "Developing Secure Software (LFD121)",
+    issuer: "The Linux Foundation • OpenSSF",
+    url: "https://drive.google.com/file/d/15qUaZWvTSEwGla96Vqx0U0sIHiGIMVCU/view?usp=sharing",
+    image: "/images/openssf-lfd121-certificate.jpg",
+    learned:
+      "Secure coding fundamentals, input validation, authentication, vulnerability mitigation & open-source supply-chain security.",
+  },
+  {
+    name: "The Bits and Bytes of Computer Networking",
+    issuer: "Google • Coursera",
+    url: "https://coursera.org/share/83f1e0135636174ce938c4772cd402c9",
+    image: "/images/google-networking-certificate.jpg",
+    learned:
+      "TCP/IP fundamentals, DNS, DHCP, routing, subnetting & troubleshooting network layers.",
+  },
+  {
+    name: "Privacy and Security in Online Social Media",
+    issuer: "NPTEL • IIIT Hyderabad (Elite + Silver, Top 5% Topper)",
+    url: "https://drive.google.com/file/d/1RdwA9z_xtgpfp5R9jh5eOf9Uhq7kjTcK/view?usp=sharing",
+    image: "/images/nptel-psosm-certificate.jpg",
+    learned:
+      "Analyzed privacy threats, misinformation, OSINT, anonymity & security risks across online social networks (85% score, top 5% of 28,451 candidates).",
+  },
+];
+
+function CertificateList({ items, muted }: { items: Certificate[]; muted?: boolean }) {
+  return (
+    <div>
+      <div className="hidden sm:grid sm:grid-cols-[46%_1fr] gap-6 border-b border-[#2a2a2a] pb-2 text-xs font-mono uppercase tracking-wider text-[#8f8f8c]">
+        <span>Certificate</span>
+        <span>What I Learned</span>
+      </div>
+      <div className="divide-y divide-[#1f1f1f]">
+        {items.map((cert) => {
+          const inner = (
+            <>
+              <div className="flex flex-col gap-3">
+                <div className="min-w-0">
+                  <span
+                    className={`text-sm font-medium block ${
+                      muted ? "text-white/90" : "text-white"
+                    } ${cert.url ? "group-hover/cert:underline underline-offset-4" : ""}`}
+                  >
+                    {cert.name}
+                    {cert.url && (
+                      <span className="ml-1.5 text-xs text-[#8f8f8c] group-hover/cert:text-[color:var(--color-red-text)] transition-colors">
+                        ↗
+                      </span>
+                    )}
+                  </span>
+                  {cert.issuer && (
+                    <span className="block text-xs text-[#8f8f8c] font-normal mt-0.5">
+                      {cert.issuer}
+                    </span>
+                  )}
+                </div>
+                {cert.image && (
+                  <div className="relative w-full max-w-sm aspect-[4/3] overflow-hidden rounded-sm border border-[#2f2f2f] bg-[#0b0b0b] transition-colors group-hover/cert:border-white/60">
+                    <Image
+                      src={cert.image}
+                      alt={`${cert.name} certificate`}
+                      width={768}
+                      height={576}
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover/cert:scale-[1.02]"
+                    />
+                  </div>
+                )}
+              </div>
+              <p
+                className={`text-sm leading-relaxed sm:self-center ${
+                  muted ? "text-[#a8a8a4]" : "text-[#c8c8c4]"
+                }`}
+              >
+                {cert.learned}
+              </p>
+            </>
+          );
+
+          const rowClass =
+            "group/cert grid grid-cols-1 sm:grid-cols-[46%_1fr] gap-3 sm:gap-6 py-3.5 px-2 -mx-2 rounded-sm transition-colors";
+
+          if (cert.url) {
+            return (
+              <a
+                key={cert.name}
+                href={cert.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${rowClass} hover:bg-white/[0.04] focus-visible:outline-1 focus-visible:outline-white`}
+                title={`Verify ${cert.name}`}
+              >
+                {inner}
+              </a>
+            );
+          }
+
+          return (
+            <div key={cert.name} className={rowClass}>
+              {inner}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function CodingProfiles() {
   const [cfData, setCfData] = useState<CodeforcesData | null>(null);
   const [ghData, setGhData] = useState<GithubData | null>(null);
   const [ccData, setCcData] = useState<CodeChefData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<"ALL" | "GITHUB" | "LINKEDIN" | "CODEFORCES" | "CODECHEF">("ALL");
+  const [showOtherCerts, setShowOtherCerts] = useState(false);
+  const [activeTab, setActiveTab] = useState<
+    "ALL" | "GITHUB" | "CERTIFICATES" | "LINKEDIN" | "CODEFORCES" | "CODECHEF"
+  >("ALL");
 
   const fetchData = async () => {
     setLoading(true);
@@ -101,7 +236,7 @@ export function CodingProfiles() {
             </span>
           </div>
           <h2 className="text-display-md text-white">
-            CODING &amp; PROFESSIONAL PROFILES
+            CREDENTIALS
           </h2>
         </div>
 
@@ -118,7 +253,7 @@ export function CodingProfiles() {
 
       {/* Filter Tabs */}
       <div className="flex items-center gap-3 mb-10 overflow-x-auto pb-2 no-scrollbar font-mono text-xs">
-        {(["ALL", "GITHUB", "LINKEDIN", "CODEFORCES", "CODECHEF"] as const).map((tab) => (
+        {(["ALL", "GITHUB", "CERTIFICATES", "LINKEDIN", "CODEFORCES", "CODECHEF"] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -227,6 +362,70 @@ export function CodingProfiles() {
                     />
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================= CERTIFICATES ================= */}
+        {(activeTab === "ALL" || activeTab === "CERTIFICATES") && (
+          <div className="border border-[color:var(--color-hairline-on-black)] bg-[#0f0f0f] rounded-lg overflow-hidden transition-all duration-300 hover:border-white/40">
+            <div className="bg-[#161616] px-6 py-3.5 border-b border-[#2a2a2a] flex items-center justify-between font-mono text-xs text-[#cfcfcb]">
+              <div className="flex items-center gap-3">
+                <span className="h-1.5 w-1.5 bg-[color:var(--color-red)]" />
+                <span className="font-semibold text-white uppercase tracking-wider">
+                  Certificates
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-[#8f8f8c]">
+                  {FEATURED_CERTIFICATES.length} featured
+                  {OTHER_CERTIFICATES.length > 0 ? ` • ${OTHER_CERTIFICATES.length} more` : ""}
+                </span>
+                {OTHER_CERTIFICATES.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowOtherCerts((prev) => !prev)}
+                    aria-expanded={showOtherCerts}
+                    aria-controls="other-certificates-panel"
+                    className="bg-[#222222] hover:bg-[#333333] text-white border border-[#3a3a3a] px-3 py-1.5 rounded transition-colors text-xs font-mono uppercase tracking-wider"
+                  >
+                    {showOtherCerts ? "Show less" : "See all"}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-5">
+              {/* Featured certificates */}
+              <CertificateList items={FEATURED_CERTIFICATES} />
+
+              {/* Expandable "Other Certificates" sub-section */}
+              <div className="pt-2 border-t border-[#222222]">
+                <button
+                  type="button"
+                  onClick={() => setShowOtherCerts((prev) => !prev)}
+                  aria-expanded={showOtherCerts}
+                  aria-controls="other-certificates-panel"
+                  className={`inline-flex items-center gap-2.5 font-mono text-sm sm:text-base text-[#cfcfcb] hover:text-white border border-[#333333] bg-[#141414] hover:border-white/60 px-5 py-2.5 transition-colors ${
+                    !showOtherCerts ? "human-blink" : ""
+                  }`}
+                >
+                  <span className="text-[color:var(--color-red-text)]">
+                    {showOtherCerts ? "−" : "+"}
+                  </span>
+                  <span>
+                    {showOtherCerts
+                      ? "Hide certifications"
+                      : "I have few more certifications"}
+                  </span>
+                </button>
+
+                {showOtherCerts && (
+                  <div id="other-certificates-panel" className="mt-4">
+                    <CertificateList items={OTHER_CERTIFICATES} muted />
+                  </div>
+                )}
               </div>
             </div>
           </div>

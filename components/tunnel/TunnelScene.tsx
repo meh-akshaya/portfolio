@@ -55,6 +55,9 @@ const BEAT_PULSE_MS = 1900; // single slow red pulse ring duration
 /** Guard against moire shimmer right at the vanishing point (in CSS pixels). */
 const MIN_VISIBLE_RING_RADIUS_PX = 2.2;
 
+/** Slow fade-out duration once the header ticker finishes one full loop. */
+const FADE_OUT_MS = 3500;
+
 /** Cap devicePixelRatio for consistent 60fps on high-DPI displays. */
 const MAX_DPR = 2;
 
@@ -63,6 +66,8 @@ export interface TunnelSceneProps {
   reducedMotion?: boolean;
   /** Flips true when "I'm a human." appears to trigger the one-time beat sync. */
   isBeatActive?: boolean;
+  /** Slowly fade the tunnel layers to solid near-black once the ticker finishes a loop. */
+  isFadingOut?: boolean;
   /** Called once after the initial acceleration ramp so landing UI can fade in. */
   onComplete?: () => void;
 }
@@ -99,6 +104,7 @@ function createGrainTile(): HTMLCanvasElement {
 export function TunnelScene({
   reducedMotion = false,
   isBeatActive = false,
+  isFadingOut = false,
   onComplete,
 }: TunnelSceneProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -106,10 +112,20 @@ export function TunnelScene({
   const onCompleteRef = useRef(onComplete);
   const beatStartRef = useRef<number | null>(null);
   const beatTriggeredRef = useRef(false);
+  const stopAfterFadeRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
   }, [onComplete]);
+
+  // Stop the animation loop once the slow fade-out finishes to free GPU/CPU
+  useEffect(() => {
+    if (!isFadingOut || reducedMotion) return;
+    const timer = window.setTimeout(() => {
+      stopAfterFadeRef.current?.();
+    }, FADE_OUT_MS + 100);
+    return () => window.clearTimeout(timer);
+  }, [isFadingOut, reducedMotion]);
 
   // Trigger the single beat sync reaction when "I'm a human." appears
   useEffect(() => {
@@ -348,6 +364,15 @@ export function TunnelScene({
     let ringPhase = 0; // continuous ring count advancing outward
     let lastGrainTime = 0;
     let isHidden = document.hidden;
+    let isStopped = false;
+
+    stopAfterFadeRef.current = () => {
+      isStopped = true;
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
 
     const getSpeedAt = (tSec: number, nowMs: number): { speed: number; rampFactor: number } => {
       let baseSpeed: number;
@@ -387,7 +412,7 @@ export function TunnelScene({
 
     const tick = (now: number) => {
       rafId = null;
-      if (isHidden) return;
+      if (isHidden || isStopped) return;
 
       const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
@@ -461,7 +486,7 @@ export function TunnelScene({
         }
       } else {
         lastTime = performance.now();
-        if (rafId === null) {
+        if (rafId === null && !isStopped) {
           rafId = window.requestAnimationFrame(tick);
         }
       }
@@ -472,6 +497,7 @@ export function TunnelScene({
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
+      stopAfterFadeRef.current = null;
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
@@ -484,34 +510,41 @@ export function TunnelScene({
     };
   }, [reducedMotion]);
 
+  const fadeStyle: React.CSSProperties = {
+    opacity: isFadingOut ? 0 : 1,
+    transition: reducedMotion ? "none" : `opacity ${FADE_OUT_MS}ms ease-out`,
+  };
+
   return (
     <div
       className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0a0a0a]"
       aria-hidden="true"
     >
-      <canvas ref={canvasRef} className="block h-full w-full" />
+      <div className="absolute inset-0" style={fadeStyle}>
+        <canvas ref={canvasRef} className="block h-full w-full" />
 
-      {!reducedMotion && (
+        {!reducedMotion && (
+          <div
+            ref={grainRef}
+            className="pointer-events-none absolute mix-blend-overlay will-change-transform"
+            style={{
+              inset: `-${GRAIN_TILE_SIZE}px`,
+              opacity: GRAIN_OPACITY,
+              backgroundRepeat: "repeat",
+            }}
+          />
+        )}
+
+        {/* Faint terminal scanlines tying the tunnel back to the warning screen */}
         <div
-          ref={grainRef}
-          className="pointer-events-none absolute mix-blend-overlay will-change-transform"
+          className="pointer-events-none absolute inset-0"
           style={{
-            inset: `-${GRAIN_TILE_SIZE}px`,
-            opacity: GRAIN_OPACITY,
-            backgroundRepeat: "repeat",
+            opacity: SCANLINE_OPACITY,
+            backgroundImage:
+              "repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0px, rgba(0, 0, 0, 0.85) 1px, transparent 1px, transparent 3px)",
           }}
         />
-      )}
-
-      {/* Faint terminal scanlines tying the tunnel back to the warning screen */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          opacity: SCANLINE_OPACITY,
-          backgroundImage:
-            "repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0px, rgba(0, 0, 0, 0.85) 1px, transparent 1px, transparent 3px)",
-        }}
-      />
+      </div>
     </div>
   );
 }

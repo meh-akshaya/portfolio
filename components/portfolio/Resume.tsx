@@ -61,16 +61,15 @@ const SKILL_CATEGORIES: SkillCategory[] = [
 const RESUME_PROJECTS: ResumeProject[] = [
   {
     title: "CyberSec RAG",
-    subtitle: "AI-Powered Cybersecurity Knowledge Assistant | Backend",
-    badge: "In Development",
-    tech: "Node.js, Express, LLM APIs, RAG, Vector DB",
+    subtitle: "Security-First RAG Platform for Cybersecurity Engineering | Full Stack",
+    tech: "Python, FastAPI, PostgreSQL, pgvector, Redis, Next.js 15, Docker",
     liveUrl: "https://github.com/meh-akshaya/Cyberag",
     githubUrl: "https://github.com/meh-akshaya/Cyberag",
     bullets: [
-      "Building a Node.js/Express pipeline that processes documents into chunks and generates embeddings for each chunk.",
-      "Storing embeddings in a vector database for semantic retrieval against incoming natural-language queries.",
-      "Designed a retrieve-then-generate API flow that passes relevant context to an LLM so answers stay grounded in source documents.",
-      "Evaluating prompt injection and over-permissioned tool calling while integrating LLM APIs and tool calling into the backend.",
+      "Built a security-first modular monolith with FastAPI, PostgreSQL 16 + pgvector, Redis, and Next.js 15 to resist cross-user leakage, indirect prompt injection, and secret exposure.",
+      "Implemented SQL-pre-filtered hybrid retrieval (pgvector HNSW + PostgreSQL tsvector GIN via RRF) with CPU float64 CrossEncoder reranking and deterministic fallback.",
+      "Hardened authentication with Argon2id hashing, pinned HS256 JWTs, Redis JTI revocation, and SHA-256 refresh token family rotation with reuse detection.",
+      "Added multi-chunk prompt injection scanning with auto-quarantine, [C#] citation verification, and end-to-end DLP secret redaction across ingestion, SSE streams, and logs.",
     ],
   },
   {
