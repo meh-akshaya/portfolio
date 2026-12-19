@@ -161,7 +161,7 @@ export function PixelCursor() {
   if (!isEnabled || isTextInput) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden">
+    <div className="pointer-events-none fixed inset-0 z-[10001] overflow-hidden">
       <div
         ref={cursorRef}
         className="fixed top-0 left-0 transition-transform duration-100 ease-out"

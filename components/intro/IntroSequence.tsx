@@ -1,14 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { NameIntro } from "./NameIntro";
+import { showWarning } from "./Warning";
 import { LandingIntro } from "./LandingIntro";
 import { TunnelScene } from "../tunnel/TunnelScene";
 import { INTRO_CONFIG, REVEAL_CONFIG, REDUCED_MOTION_CONFIG, EASING } from "@/lib/animation-config";
 
-type Phase = "idle" | "name" | "tunnel" | "landing" | "revealing" | "done";
+type Phase = "idle" | "name" | "warning" | "tunnel" | "landing" | "revealing" | "done";
+
+/** Resolves after the name intro duration, or early if aborted. */
+function waitForNameIntro(durationMs: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.resolve();
+  return new Promise((resolve) => {
+    const timer = window.setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, durationMs);
+    const onAbort = () => {
+      window.clearTimeout(timer);
+      resolve();
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
 
 const SESSION_KEY = "akshaya-intro-seen";
 
@@ -22,6 +39,7 @@ export function IntroSequence({ children }: IntroSequenceProps) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [reducedMotion, setReducedMotion] = useState(false);
   const [skipped, setSkipped] = useState(false);
+  const skipNameRef = useRef<(() => void) | null>(null);
   const router = useRouter();
 
   const handleReplayIntro = (e?: React.MouseEvent) => {
@@ -58,15 +76,45 @@ export function IntroSequence({ children }: IntroSequenceProps) {
     setPhase(seen ? "done" : "name");
   }, []);
 
-  // NAME -> TUNNEL
+  // Async intro flow: await nameIntro -> await showWarning() -> start illusion
+  // Kept active across both "name" and "warning" so transitioning name -> warning
+  // does not trigger cleanup and abort showWarning().
+  const isNameOrWarning = phase === "name" || phase === "warning";
   useEffect(() => {
-    if (phase !== "name") return;
-    const duration = reducedMotion
-      ? REDUCED_MOTION_CONFIG.totalDuration
-      : INTRO_CONFIG.totalDuration;
-    const t = setTimeout(() => setPhase("tunnel"), duration * 1000);
-    return () => clearTimeout(t);
-  }, [phase, reducedMotion]);
+    if (!isNameOrWarning) return;
+
+    const sequenceController = new AbortController();
+    const nameController = new AbortController();
+    skipNameRef.current = () => nameController.abort();
+
+    const run = async () => {
+      const duration = reducedMotion
+        ? REDUCED_MOTION_CONFIG.totalDuration
+        : INTRO_CONFIG.totalDuration;
+
+      await waitForNameIntro(duration * 1000, nameController.signal);
+      if (sequenceController.signal.aborted) return;
+
+      setPhase("warning");
+      await showWarning({
+        reducedMotion,
+        signal: sequenceController.signal,
+      });
+      if (sequenceController.signal.aborted) return;
+
+      setPhase("tunnel");
+    };
+
+    void run();
+
+    return () => {
+      skipNameRef.current = null;
+      nameController.abort();
+      sequenceController.abort();
+    };
+    // Only kick off when entering the name/warning sequence — omit reducedMotion mid-flight
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isNameOrWarning]);
 
   // REVEALING -> DONE
   useEffect(() => {
@@ -79,11 +127,11 @@ export function IntroSequence({ children }: IntroSequenceProps) {
     return () => clearTimeout(t);
   }, [phase, skipped]);
 
-  // Keypress skip during name intro -> tunnel -> landing
+  // Keypress skip during name intro advances to the warning screen
   useEffect(() => {
     if (phase !== "name") return;
     const skip = () => {
-      setPhase("tunnel");
+      skipNameRef.current?.();
     };
     window.addEventListener("keydown", skip);
     return () => {
@@ -126,10 +174,17 @@ export function IntroSequence({ children }: IntroSequenceProps) {
         >
           {phase === "name" && <NameIntro reducedMotion={reducedMotion} />}
 
-          {phase === "tunnel" && (
+          {phase === "warning" && (
+            <div className="absolute inset-0 bg-[#000000]" aria-hidden="true" />
+          )}
+
+          {(phase === "tunnel" || phase === "landing" || phase === "revealing") && (
             <TunnelScene
               reducedMotion={reducedMotion}
-              onComplete={() => setPhase("landing")}
+              isBeatActive={phase === "landing" || phase === "revealing"}
+              onComplete={
+                phase === "tunnel" ? () => setPhase("landing") : undefined
+              }
             />
           )}
 
