@@ -80,9 +80,11 @@ export function CheckerboardLayer({
           key={i}
           d={sector.d}
           fill={
-            sector.fill === "white"
-              ? "var(--color-white)"
-              : "var(--color-black)"
+            sector.fill === "red"
+              ? "#ff1414"
+              : sector.fill === "white"
+                ? "var(--color-white)"
+                : "var(--color-black)"
           }
         />
       ))}

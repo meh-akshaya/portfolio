@@ -76,10 +76,10 @@ export const TUNNEL_TOTAL_DURATION = TUNNEL_TIMELINE.portfolioTransition.end;
  * without a 3D engine.
  */
 export const TUNNEL_LAYERS = [
-  { id: "outer", ringStart: 12, ringEnd: 16, scaleFrom: 1, scaleTo: 2.4, speedFactor: 0.55, blurExit: 2, opacityExit: 0 },
-  { id: "middle", ringStart: 8, ringEnd: 12, scaleFrom: 1, scaleTo: 3.4, speedFactor: 0.75, blurExit: 3, opacityExit: 0 },
-  { id: "inner", ringStart: 4, ringEnd: 8, scaleFrom: 1, scaleTo: 5.2, speedFactor: 1, blurExit: 4, opacityExit: 0 },
-  { id: "center", ringStart: 0, ringEnd: 4, scaleFrom: 1, scaleTo: 9, speedFactor: 1.3, blurExit: 0, opacityExit: 1 },
+  { id: "outer", ringStart: 36, ringEnd: 48, scaleFrom: 1, scaleTo: 2.4, speedFactor: 0.55, blurExit: 2, opacityExit: 0 },
+  { id: "middle", ringStart: 24, ringEnd: 36, scaleFrom: 1, scaleTo: 3.4, speedFactor: 0.75, blurExit: 3, opacityExit: 0 },
+  { id: "inner", ringStart: 12, ringEnd: 24, scaleFrom: 1, scaleTo: 5.2, speedFactor: 1, blurExit: 4, opacityExit: 0 },
+  { id: "center", ringStart: 0, ringEnd: 12, scaleFrom: 1, scaleTo: 9, speedFactor: 1.3, blurExit: 0, opacityExit: 1 },
 ] as const;
 
 /** How much each successive layer is delayed, in seconds, to reinforce depth. */
