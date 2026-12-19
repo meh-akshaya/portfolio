@@ -8,7 +8,7 @@ export function Hero() {
     <section id="hero" className="relative min-h-[80vh] flex flex-col justify-between py-12 sm:py-20">
       {/* Top Meta Indicator */}
       <div className="flex items-center gap-3">
-        <span className="h-1.5 w-1.5 bg-white/70" />
+        <span className="h-1.5 w-1.5 bg-[color:var(--color-red)]" />
         <p className="text-meta text-[color:var(--color-muted-on-black)] font-mono text-xs">
           Developer &middot; 2026
         </p>
@@ -33,7 +33,9 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="text-display-xl tracking-tight text-[color:var(--color-ink-on-black)]"
         >
-          {"<Akshaya/>"}
+          <span className="text-[color:var(--color-red)]">&lt;</span>
+          Akshaya
+          <span className="text-[color:var(--color-red)]">/&gt;</span>
         </motion.h1>
 
         {/* Polished Personal Statement Paragraphs (Same size as "Hi there", text-lg sm:text-xl) */}
@@ -50,7 +52,7 @@ export function Hero() {
             I&rsquo;ve featured a few of them in the{" "}
             <Link
               href="/projects"
-              className="font-bold text-white underline underline-offset-4 hover:opacity-80 transition-opacity"
+              className="font-bold text-white underline decoration-[color:var(--color-red)] underline-offset-4 hover:text-[color:var(--color-red-text)] transition-colors"
             >
               projects section
             </Link>{" "}
@@ -111,10 +113,10 @@ export function Hero() {
       <div className="hairline-top pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-6 text-meta text-[color:var(--color-muted-on-black)]">
           <span>LOC: BHOPAL, INDIA</span>
-          <span className="text-white/60">■</span>
+          <span className="text-[color:var(--color-red)]">■</span>
           <span>STATUS: AVAILABLE FOR SELECT OPPORTUNITIES</span>
         </div>
-        <div className="text-meta text-[color:var(--color-muted-on-black)] font-mono text-[11px]">
+        <div className="text-meta text-[color:var(--color-muted-on-black)] font-mono text-xs">
           STACK: REACT / NEXT.JS / TYPESCRIPT / NODE
         </div>
       </div>

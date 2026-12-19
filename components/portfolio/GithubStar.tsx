@@ -31,7 +31,7 @@ export function GithubStar() {
             data-cursor="magnetic"
             className="inline-flex items-center gap-3 border border-[color:var(--color-hairline-on-black)] bg-black px-6 py-4 text-nav text-[color:var(--color-ink-on-black)] transition-all duration-300 hover:border-white hover:text-white"
           >
-            <span className="text-white text-lg">★</span>
+            <span className="text-[color:var(--color-red)] text-lg">★</span>
             <span className="font-mono text-xs">STAR ON GITHUB</span>
             <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
           </a>
@@ -99,7 +99,7 @@ export function GithubStar() {
           </a>
         </div>
 
-        <div className="font-mono text-[11px] text-[color:var(--color-muted-on-black)]">
+        <div className="font-mono text-xs text-[color:var(--color-muted-on-black)]">
           &copy; 2026 AKSHAYA &middot; ALL RIGHTS RESERVED
         </div>
       </div>

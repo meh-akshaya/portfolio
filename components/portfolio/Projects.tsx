@@ -27,8 +27,8 @@ const PROJECTS_DATA: Project[] = [
       "Evaluating prompt injection and over-permissioned tool calling while integrating LLM APIs and tool calling into the backend",
     ],
     tags: ["Node.js", "Express", "LLM APIs", "RAG", "Vector DB"],
-    liveUrl: "https://github.com/meh-akshaya",
-    githubUrl: "https://github.com/meh-akshaya",
+    liveUrl: "https://github.com/meh-akshaya/Cyberag",
+    githubUrl: "https://github.com/meh-akshaya/Cyberag",
   },
   {
     number: "02",
@@ -67,7 +67,7 @@ const PROJECTS_DATA: Project[] = [
       "Prisma",
       "C++17",
     ],
-    liveUrl: "https://breakcase.akshayaverma.dev/",
+    liveUrl: "https://github.com/meh-akshaya/BreakCase",
     githubUrl: "https://github.com/meh-akshaya/BreakCase",
   },
 ];
@@ -79,7 +79,7 @@ export function Projects() {
       <div className="flex items-center justify-between mb-16">
         <div>
           <p className="text-meta text-[color:var(--color-muted-on-black)] mb-2 font-mono">
-            01 &bull; SELECTED WORK
+            <span className="text-[color:var(--color-red-text)]">01</span> &bull; SELECTED WORK
           </p>
           <h2 className="text-display-md text-[color:var(--color-ink-on-black)]">
             PROJECTS
@@ -100,7 +100,7 @@ export function Projects() {
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
               {/* Project Identity & Number (Title redirects to Live Demo) */}
               <div className="flex items-baseline gap-6 sm:gap-10">
-                <span className="font-mono text-sm text-[color:var(--color-muted-on-black)] group-hover:text-[color:var(--color-ink-on-black)] transition-colors">
+                <span className="font-mono text-sm text-[color:var(--color-muted-on-black)] group-hover:text-[color:var(--color-red-text)] transition-colors">
                   {project.number}
                 </span>
                 <div>
@@ -118,7 +118,7 @@ export function Projects() {
                       </span>
                     </h3>
                   </a>
-                  <p className="text-meta mt-1 text-[color:var(--color-muted-on-black)] font-mono text-[11px] group-hover:text-[color:var(--color-white-soft)] transition-colors">
+                  <p className="text-meta mt-1 text-[color:var(--color-muted-on-black)] font-mono text-xs group-hover:text-[color:var(--color-white-soft)] transition-colors">
                     {project.category}
                   </p>
                 </div>
@@ -132,7 +132,7 @@ export function Projects() {
                 className="flex items-center gap-2 self-end lg:self-center group/explore py-1 px-3 border border-[color:var(--color-hairline-on-black)] bg-black hover:border-white transition-all"
                 title={`Explore GitHub Repo (${project.githubUrl})`}
               >
-                <span className="text-meta font-mono text-[11px] text-[color:var(--color-muted-on-black)] group-hover/explore:text-white transition-colors">
+                <span className="text-meta font-mono text-xs text-[color:var(--color-muted-on-black)] group-hover/explore:text-white transition-colors">
                   EXPLORE REPO
                 </span>
                 <span className="text-xl text-[color:var(--color-muted-on-black)] group-hover/explore:text-white transition-transform duration-300 group-hover/explore:translate-x-1.5">
@@ -156,7 +156,7 @@ export function Projects() {
                       key={idx}
                       className="flex items-start gap-3 text-sm text-[color:var(--color-muted-on-black)] group-hover:text-[color:var(--color-white-soft)] transition-colors leading-relaxed"
                     >
-                      <span className="text-[color:var(--color-muted-on-black)] group-hover:text-white transition-colors select-none mt-1.5 text-[8px]">
+                      <span className="text-[color:var(--color-muted-on-black)] group-hover:text-[color:var(--color-red)] transition-colors select-none mt-1.5 text-[10px]">
                         ■
                       </span>
                       <span>{bullet}</span>
@@ -170,7 +170,7 @@ export function Projects() {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="border border-[color:var(--color-hairline-on-black)] bg-black px-2.5 py-1 text-[11px] font-mono text-[color:var(--color-muted-on-black)] transition-colors group-hover:border-[color:var(--color-white-soft)] group-hover:text-white"
+                    className="border border-[color:var(--color-hairline-on-black)] bg-black px-2.5 py-1 text-xs font-mono text-[color:var(--color-muted-on-black)] transition-colors group-hover:border-[color:var(--color-white-soft)] group-hover:text-white"
                   >
                     {tag}
                   </span>

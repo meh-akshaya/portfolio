@@ -64,6 +64,8 @@ const RESUME_PROJECTS: ResumeProject[] = [
     subtitle: "AI-Powered Cybersecurity Knowledge Assistant | Backend",
     badge: "In Development",
     tech: "Node.js, Express, LLM APIs, RAG, Vector DB",
+    liveUrl: "https://github.com/meh-akshaya/Cyberag",
+    githubUrl: "https://github.com/meh-akshaya/Cyberag",
     bullets: [
       "Building a Node.js/Express pipeline that processes documents into chunks and generates embeddings for each chunk.",
       "Storing embeddings in a vector database for semantic retrieval against incoming natural-language queries.",
@@ -90,7 +92,7 @@ const RESUME_PROJECTS: ResumeProject[] = [
     title: "BreakCase",
     subtitle: "Secure Code Execution & Counterexample Testing Platform | Full Stack",
     tech: "React, TypeScript, Node.js, Express, Prisma, C++17",
-    liveUrl: "https://breakcase.akshayaverma.dev/",
+    liveUrl: "https://github.com/meh-akshaya/BreakCase",
     githubUrl: "https://github.com/meh-akshaya/BreakCase",
     bullets: [
       "Built a full-stack platform with a React and TypeScript frontend and a Node.js/Express backend that generates counterexamples to expose incorrect logic in C++17 solutions.",
@@ -121,7 +123,7 @@ export function Resume() {
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div>
           <p className="text-meta text-[color:var(--color-muted-on-black)] mb-2 font-mono">
-            03 &bull; EXPERIENCE &amp; RESUME
+            <span className="text-[color:var(--color-red-text)]">03</span> &bull; EXPERIENCE &amp; RESUME
           </p>
           <h2 className="text-display-md text-white">RESUME</h2>
         </div>
@@ -340,7 +342,7 @@ export function Resume() {
                         </span>
                       </h4>
                       {p.badge && (
-                        <span className="font-mono text-[10px] text-amber-300 bg-amber-950/60 border border-amber-500/40 px-2 py-0.5 rounded-xs">
+                        <span className="font-mono text-xs text-amber-300 bg-amber-950/60 border border-amber-500/40 px-2 py-0.5 rounded-xs">
                           {p.badge}
                         </span>
                       )}
@@ -349,7 +351,7 @@ export function Resume() {
                           href={p.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-mono text-[11px] text-white hover:underline"
+                          className="font-mono text-xs text-white hover:underline"
                         >
                           {p.displayUrl}
                         </a>
@@ -361,13 +363,13 @@ export function Resume() {
                         href={p.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-[11px] text-[color:var(--color-muted-on-black)] bg-black px-2 py-0.5 border border-[color:var(--color-hairline-on-black)] hover:border-white hover:text-white transition-colors self-start sm:self-auto"
+                        className="font-mono text-xs text-[color:var(--color-muted-on-black)] bg-black px-2 py-0.5 border border-[color:var(--color-hairline-on-black)] hover:border-white hover:text-white transition-colors self-start sm:self-auto"
                         title={`View GitHub Repository (${p.githubUrl})`}
                       >
                         {p.tech} ↗
                       </a>
                     ) : (
-                      <span className="font-mono text-[11px] text-[color:var(--color-muted-on-black)] bg-black px-2 py-0.5 border border-[color:var(--color-hairline-on-black)] self-start sm:self-auto">
+                      <span className="font-mono text-xs text-[color:var(--color-muted-on-black)] bg-black px-2 py-0.5 border border-[color:var(--color-hairline-on-black)] self-start sm:self-auto">
                         {p.tech}
                       </span>
                     )}
@@ -379,7 +381,7 @@ export function Resume() {
                         key={idx}
                         className="flex items-start gap-2.5 text-xs text-[color:var(--color-muted-on-black)] leading-relaxed"
                       >
-                        <span className="text-white select-none mt-1 text-[8px]">
+                        <span className="text-white select-none mt-1 text-[10px]">
                           ■
                         </span>
                         <span>{b}</span>

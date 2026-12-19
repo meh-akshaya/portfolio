@@ -95,8 +95,10 @@ export function CodingProfiles() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
         <div>
           <div className="flex items-center gap-2 text-meta text-[color:var(--color-ink-muted)] mb-2 font-mono text-xs">
-            <span className="h-1.5 w-1.5 bg-white animate-pulse" />
-            <span>02 &bull; TECHNICAL PROFILES &amp; METRICS</span>
+            <span className="h-1.5 w-1.5 bg-[color:var(--color-red)] animate-pulse" />
+            <span>
+              <span className="text-[color:var(--color-red-text)]">02</span> &bull; TECHNICAL PROFILES &amp; METRICS
+            </span>
           </div>
           <h2 className="text-display-md text-white">
             CODING &amp; PROFESSIONAL PROFILES
@@ -191,7 +193,7 @@ export function CodingProfiles() {
                         className="text-sm font-semibold text-white hover:underline flex items-center gap-2"
                       >
                         <span>📁 PERSONA</span>
-                        <span className="border border-[#30363d] text-[10px] text-[#8b949e] px-1.5 py-0.5 rounded-full font-mono">
+                        <span className="border border-[#30363d] text-xs text-[#8b949e] px-1.5 py-0.5 rounded-full font-mono">
                           Public
                         </span>
                       </a>
@@ -200,7 +202,7 @@ export function CodingProfiles() {
                     <p className="text-xs text-[#8b949e] leading-relaxed mb-4">
                       An anonymous discussion platform built around persistent personas with encrypted identity layers.
                     </p>
-                    <div className="flex items-center gap-4 text-[11px] text-[#8b949e] font-mono">
+                    <div className="flex items-center gap-4 text-xs text-[#8b949e] font-mono">
                       <span className="flex items-center gap-1.5">
                         <span className="h-2.5 w-2.5 rounded-full bg-white" />
                         TypeScript
@@ -214,7 +216,7 @@ export function CodingProfiles() {
                 <div>
                   <p className="text-xs font-mono text-[#8b949e] mb-3 uppercase tracking-wider flex items-center justify-between">
                     <span>Contribution Heatmap</span>
-                    <span className="text-white font-mono text-[10px]">GITHUB DARK BLUE GRAPH</span>
+                    <span className="text-white font-mono text-xs">GITHUB DARK BLUE GRAPH</span>
                   </p>
                   <div className="border border-[#30363d] bg-[#0d1117] p-4 rounded-md overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -278,22 +280,22 @@ export function CodingProfiles() {
 
               <div className="md:col-span-3 flex flex-col gap-5 justify-center">
                 <div className="bg-[#181e25] p-5 rounded-md border border-[#2d3748] space-y-3 font-mono text-xs">
-                  <p className="text-[#a0aec0] uppercase tracking-wider text-[10px]">Professional Focus &amp; Network</p>
+                  <p className="text-[#a0aec0] uppercase tracking-wider text-xs">Professional Focus &amp; Network</p>
                   <p className="text-white font-sans text-sm leading-relaxed">
-                    Software Engineer &amp; Full-Stack Builder. Passionate about building high-performance web applications, distributed systems, and modern user interfaces.
+                    Cybersecurity &amp; Full-Stack Engineer. Building hardened systems, hunting threats with KQL, and securing apps from the inside out.
                   </p>
-                  <div className="flex flex-wrap gap-2 pt-2 text-[11px]">
+                  <div className="flex flex-wrap gap-2 pt-2 text-xs">
+                    <span className="border border-[#4a5568] bg-[#0f1419] px-2.5 py-1 text-white">
+                      Cybersecurity
+                    </span>
+                    <span className="border border-[#4a5568] bg-[#0f1419] px-2.5 py-1 text-white">
+                      SC-200 / KQL
+                    </span>
                     <span className="border border-[#4a5568] bg-[#0f1419] px-2.5 py-1 text-white">
                       Full-Stack Engineering
                     </span>
                     <span className="border border-[#4a5568] bg-[#0f1419] px-2.5 py-1 text-white">
-                      React / Next.js
-                    </span>
-                    <span className="border border-[#4a5568] bg-[#0f1419] px-2.5 py-1 text-white">
-                      Node.js / Express
-                    </span>
-                    <span className="border border-[#4a5568] bg-[#0f1419] px-2.5 py-1 text-white">
-                      System Design
+                      RAG Security
                     </span>
                   </div>
                 </div>
@@ -379,7 +381,7 @@ export function CodingProfiles() {
                           <span className="text-[#888888]">
                             League Goal: <strong className="text-white">{curLeague.nextName}</strong> ({curLeague.nextRating} pts)
                           </span>
-                          <span className="text-white font-bold bg-[#222222] border border-[#444444] px-2 py-0.5 rounded text-[11px]">
+                          <span className="text-white font-bold bg-[#222222] border border-[#444444] px-2 py-0.5 rounded text-xs">
                             {remainingPercent}% LEFT TO {curLeague.nextName.toUpperCase()}
                           </span>
                         </div>
@@ -392,7 +394,7 @@ export function CodingProfiles() {
                           />
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] text-[#888888] pt-0.5">
+                        <div className="flex items-center justify-between text-xs text-[#888888] pt-0.5">
                           <span>{progressPercent}% completed ({rating} pts)</span>
                           <span>{pointsNeeded} pts remaining</span>
                         </div>
@@ -416,7 +418,7 @@ export function CodingProfiles() {
                     "CF"
                   )}
                 </div>
-                <p className="text-[10px] font-mono text-center text-[#888888] mt-2">@meh_akshaya</p>
+                <p className="text-xs font-mono text-center text-[#888888] mt-2">@meh_akshaya</p>
               </div>
             </div>
           </div>
@@ -469,24 +471,24 @@ export function CodingProfiles() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {/* Rating Box */}
                   <div className="bg-[#0b0b0b] p-5 rounded border border-[#262626] text-center">
-                    <p className="text-[10px] font-mono text-[#888888] uppercase tracking-wider mb-1">CodeChef Rating</p>
+                    <p className="text-xs font-mono text-[#888888] uppercase tracking-wider mb-1">CodeChef Rating</p>
                     <p className="text-3xl font-extrabold text-white">{ccData?.rating ?? 1217}</p>
                     <p className="text-xs font-mono text-[#aaaaaa] mt-1">({ccData?.division || "Div 4"}) &bull; {ccData?.stars || "1★"}</p>
-                    <p className="text-[10px] font-mono text-[#666666] mt-2">Highest Rating: {ccData?.highestRating ?? 1217}</p>
+                    <p className="text-xs font-mono text-[#666666] mt-2">Highest Rating: {ccData?.highestRating ?? 1217}</p>
                   </div>
 
                   {/* Global Rank */}
                   <div className="bg-[#0b0b0b] p-5 rounded border border-[#262626] text-center flex flex-col justify-center">
-                    <p className="text-[10px] font-mono text-[#888888] uppercase tracking-wider mb-1">Global Rank</p>
+                    <p className="text-xs font-mono text-[#888888] uppercase tracking-wider mb-1">Global Rank</p>
                     <p className="text-2xl font-bold text-white">{(ccData?.globalRank ?? 88381).toLocaleString()}</p>
-                    <p className="text-[10px] font-mono text-[#666666] mt-2">Worldwide Rank</p>
+                    <p className="text-xs font-mono text-[#666666] mt-2">Worldwide Rank</p>
                   </div>
 
                   {/* Country Rank */}
                   <div className="bg-[#0b0b0b] p-5 rounded border border-[#262626] text-center flex flex-col justify-center">
-                    <p className="text-[10px] font-mono text-[#888888] uppercase tracking-wider mb-1">Country Rank</p>
+                    <p className="text-xs font-mono text-[#888888] uppercase tracking-wider mb-1">Country Rank</p>
                     <p className="text-2xl font-bold text-white">{(ccData?.countryRank ?? 84517).toLocaleString()}</p>
-                    <p className="text-[10px] font-mono text-[#666666] mt-2">India Rank 🇮🇳</p>
+                    <p className="text-xs font-mono text-[#666666] mt-2">India Rank 🇮🇳</p>
                   </div>
                 </div>
 
@@ -494,12 +496,12 @@ export function CodingProfiles() {
                 <div className="bg-[#0b0b0b] p-5 rounded border border-[#262626] font-mono text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-6">
                     <div>
-                      <p className="text-[10px] text-[#666666]">CONTESTS PARTICIPATED</p>
+                      <p className="text-xs text-[#666666]">CONTESTS PARTICIPATED</p>
                       <p className="text-base font-bold text-white mt-0.5">{ccData?.contests ?? 16} Contests</p>
                     </div>
                     <div className="h-8 w-px bg-[#262626]" />
                     <div>
-                      <p className="text-[10px] text-[#666666]">INSTITUTION</p>
+                      <p className="text-xs text-[#666666]">INSTITUTION</p>
                       <p className="text-xs font-semibold text-white mt-0.5">Vellore Institute of Technology, Bhopal</p>
                     </div>
                   </div>
