@@ -1,88 +1,77 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
+import { HeaderTicker } from "@/components/ui/HeaderTicker";
 
 interface LandingIntroProps {
   onEnter: (href?: string) => void;
   onReplayIntro?: () => void;
 }
 
-const ROLES = [
-  "a Developer",
-  "a Final-Year Student at VIT",
-  "a problem creater sometimes -_- ",
-  "a Problem Solver Thankfully ;)",
-];
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export function LandingIntro({ onEnter, onReplayIntro }: LandingIntroProps) {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [reducedMotion] = useState(prefersReducedMotion);
   const [imgError, setImgError] = useState(false);
 
-  // Typewriter effect loop
-  useEffect(() => {
-    const currentRole = ROLES[roleIndex];
-    let timer: NodeJS.Timeout;
-
-    if (!isDeleting && displayedText.length < currentRole.length) {
-      timer = setTimeout(() => {
-        setDisplayedText(currentRole.slice(0, displayedText.length + 1));
-      }, 70);
-    } else if (!isDeleting && displayedText.length === currentRole.length) {
-      timer = setTimeout(() => {
-        setIsDeleting(true);
-      }, 1800);
-    } else if (isDeleting && displayedText.length > 0) {
-      timer = setTimeout(() => {
-        setDisplayedText(currentRole.slice(0, displayedText.length - 1));
-      }, 40);
-    } else if (isDeleting && displayedText.length === 0) {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }
-
-    return () => clearTimeout(timer);
-  }, [displayedText, isDeleting, roleIndex]);
-
   return (
-    <div className="fixed inset-0 z-[60] bg-[#080808] w-screen h-screen min-h-screen overflow-y-auto flex flex-col justify-between p-6 sm:p-12 select-none">
-      {/* Top Left Profile Signature (Clicking replays intro animation) */}
-      <div className="w-full max-w-6xl mx-auto flex items-center justify-between">
-        <div
-          onClick={onReplayIntro}
-          className="relative group cursor-pointer flex items-center gap-3"
-          title="Click to replay intro animation"
-        >
-          <div className="relative h-11 w-11 overflow-hidden rounded-sm border border-[color:var(--color-hairline-on-black)] bg-[color:var(--color-black-soft)] transition-colors group-hover:border-white">
-            {!imgError ? (
-              <Image
-                src="/images/profile.jpg"
-                alt="Akshaya"
-                width={68}
-                height={68}
-                className="h-full w-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0 group-hover:scale-105"
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center font-mono text-xs font-bold text-white">
-                AV■
-              </div>
-            )}
+    <div className="fixed inset-0 z-[60] bg-transparent w-screen h-screen min-h-screen overflow-y-auto flex flex-col justify-between p-6 sm:p-12 select-none">
+      {/* Dim full-screen scrim fading in once landing UI appears so focus stays on the content */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10"
+        initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reducedMotion ? 0 : 1.0, ease: "easeOut" }}
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 70% at 38% 50%, rgba(6, 6, 6, 0.94) 0%, rgba(6, 6, 6, 0.9) 55%, rgba(6, 6, 6, 0.84) 100%)",
+        }}
+      />
+
+      {/* Top Bar: Profile Signature + Scrolling Header Ticker Below */}
+      <div className="w-full max-w-6xl mx-auto flex flex-col gap-4 rounded-sm bg-[#080808]/82 backdrop-blur-[2px] p-2 sm:p-3">
+        <div className="flex items-center justify-between">
+          <div
+            onClick={onReplayIntro}
+            className="relative group cursor-pointer flex items-center gap-3"
+            title="Click to replay intro animation"
+          >
+            <div className="relative h-11 w-11 overflow-hidden rounded-sm border border-[color:var(--color-hairline-on-black)] bg-[color:var(--color-black-soft)] transition-colors group-hover:border-white">
+              {!imgError ? (
+                <Image
+                  src="/images/profile.jpg"
+                  alt="Akshaya"
+                  width={68}
+                  height={68}
+                  className="h-full w-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0 group-hover:scale-105"
+                  onError={() => setImgError(true)}
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center font-mono text-xs font-bold text-white">
+                  AV■
+                </div>
+              )}
+            </div>
+            <span className="font-mono text-xs text-[color:var(--color-muted-on-black)] group-hover:text-white transition-colors">
+              Replay Intro ↻
+            </span>
           </div>
-          <span className="font-mono text-xs text-[color:var(--color-muted-on-black)] group-hover:text-white transition-colors">
-            Replay Intro ↻
-          </span>
         </div>
+
+        <HeaderTicker />
       </div>
 
       {/* Main Center Content */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: reducedMotion ? 0 : 0.8, ease: "easeOut" }}
         className="w-full max-w-6xl mx-auto my-auto py-8 space-y-8"
       >
         {/* Name Title */}
@@ -90,14 +79,20 @@ export function LandingIntro({ onEnter, onReplayIntro }: LandingIntroProps) {
           Akshaya Verma.
         </h1>
 
-        {/* Typewriter Subtitle */}
-        <div className="flex items-center gap-2 font-mono text-xl sm:text-2xl md:text-3xl text-[color:var(--color-ink-secondary)] min-h-[40px]">
-          <span>I&rsquo;m</span>
-          <span className="text-white font-semibold underline underline-offset-8 decoration-white/40">
-            {displayedText}
+        {/* Slow-blinking "I'm a human." line */}
+        <p
+          className="font-mono text-xl sm:text-2xl md:text-3xl leading-tight text-white min-h-[40px] human-blink"
+          style={{ textShadow: "0 2px 14px rgba(0, 0, 0, 0.9)" }}
+        >
+          I&rsquo;m a{" "}
+          <span
+            className="text-[#ff4b40]"
+            style={{ textShadow: "0 0 10px rgba(232, 53, 42, 0.55), 0 2px 12px rgba(0, 0, 0, 0.9)" }}
+          >
+            human
           </span>
-          <span className="animate-pulse text-white font-extrabold">|</span>
-        </div>
+          .
+        </p>
 
         {/* Navigation Shortcuts */}
         <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-4 font-mono text-sm sm:text-base">

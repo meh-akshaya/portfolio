@@ -1,0 +1,88 @@
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--color-hairline-on-black);
+  border-bottom: 1px solid var(--color-hairline-on-black);
+  padding-block: 0.45rem;
+  font-family: var(--font-vt323), monospace;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #cfcfcb;
+  background-color: transparent;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 2rem,
+    #000 calc(100% - 2rem),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 2rem,
+    #000 calc(100% - 2rem),
+    transparent
+  );
+}
+
+.noBottomBorder {
+  border-bottom: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tickerScroll 52s linear infinite;
+}
+
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.separator {
+  color: #6e6e6b;
+  padding-inline: 1rem;
+  user-select: none;
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .duplicate {
+    display: none;
+  }
+}

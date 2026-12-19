@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { HeaderTicker } from "@/components/ui/HeaderTicker";
 
 const NAV_ITEMS = [
   { label: "HOME", href: "/" },
@@ -96,8 +97,8 @@ export function Header() {
                 {/* Active/Hover Pixel Dot Indicator */}
                 <span
                   className={`h-1 w-1 transition-all ${isActive
-                    ? "bg-white scale-100"
-                    : "bg-transparent scale-0 group-hover:bg-white group-hover:scale-100"
+                    ? "bg-[color:var(--color-red)] scale-100"
+                    : "bg-transparent scale-0 group-hover:bg-[color:var(--color-red)] group-hover:scale-100"
                     }`}
                 />
                 <span>{item.label}</span>
@@ -106,6 +107,7 @@ export function Header() {
           })}
         </nav>
       </div>
+      <HeaderTicker hideBottomBorder />
     </header>
   );
 }
