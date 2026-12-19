@@ -6,7 +6,7 @@ import styles from "./Warning.module.css";
 
 const TITLE_TEXT = "Takeover!";
 const BODY_TEXT =
-  "A wave of AI has taken over planet Earth. To save it, the world's superpowers are deploying cybersecurity engineers to stop AI from taking over.";
+  "A wave of AI has started taking over planet Earth. To save it, the world's superpowers are deploying cybersecurity engineers to stop AI from taking over.";
 const PS_TEXT = "P.S : AI helped me make this website.";
 const BEGIN_TEXT = "Click here to begin";
 
