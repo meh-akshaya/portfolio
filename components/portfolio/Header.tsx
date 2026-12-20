@@ -90,17 +90,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={`group relative text-meta transition-colors py-1 flex items-center gap-1.5 ${isActive
-                  ? "text-white font-semibold"
+                  ? "text-[color:var(--color-red-text)]"
                   : "text-[color:var(--color-muted-on-black)] hover:text-white"
                   }`}
               >
-                {/* Active/Hover Pixel Dot Indicator */}
-                <span
-                  className={`h-1 w-1 transition-all ${isActive
-                    ? "bg-[color:var(--color-red)] scale-100"
-                    : "bg-transparent scale-0 group-hover:bg-[color:var(--color-red)] group-hover:scale-100"
-                    }`}
-                />
                 <span>{item.label}</span>
               </Link>
             );
