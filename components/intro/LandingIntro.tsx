@@ -98,7 +98,7 @@ export function LandingIntro({ onEnter, onReplayIntro }: LandingIntroProps) {
         <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-4 font-mono text-sm sm:text-base">
           <button
             onClick={() => onEnter("/")}
-            className="group inline-flex items-center gap-2 text-white font-bold border border-white/80 bg-white/10 px-5 py-2.5 rounded-sm transition-all hover:bg-white hover:text-black"
+            className="group inline-flex items-center gap-2 text-xs sm:text-sm text-white border border-white/70 bg-white/10 px-3.5 py-1.5 rounded-lg transition-all hover:bg-white hover:text-black"
           >
             <span>ENTER PORTFOLIO</span>
             <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
