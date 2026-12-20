@@ -5,45 +5,37 @@ import Link from "next/link";
 
 export function Hero() {
   return (
-    <section id="hero" className="relative min-h-[80vh] flex flex-col justify-between py-12 sm:py-20">
-      {/* Top Meta Indicator */}
-      <div className="flex items-center gap-3">
-        <span className="h-1.5 w-1.5 bg-[color:var(--color-red)]" />
-        <p className="text-meta text-[color:var(--color-muted-on-black)] font-mono text-xs">
-          Developer &middot; 2026
-        </p>
-      </div>
-
+    <section id="hero" className="relative min-h-[80vh] flex flex-col justify-center py-12 sm:py-20 [font-synthesis:none]">
       {/* Main Hero Statement */}
-      <div className="my-auto py-8 max-w-5xl">
-        {/* "Hi there, I am" (Bold, smaller than Akshaya.) */}
+      <div className="my-auto py-8 max-w-2xl sm:ml-8 md:ml-14 lg:ml-20">
+        {/* "Hi there, I am" */}
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-lg sm:text-xl font-bold tracking-wide text-white mb-2 font-mono"
+          className="text-sm sm:text-base font-normal tracking-[0.06em] text-white/90 mb-3 font-mono"
         >
           Hi there, I am
         </motion.p>
 
-        {/* "Akshaya." (BIGGEST text) */}
+        {/* "<Akshaya/>" */}
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-display-xl tracking-tight text-[color:var(--color-ink-on-black)]"
+          className="font-normal text-[clamp(2.35rem,5.5vw,4.5rem)] leading-[1.05] tracking-[0.03em] text-[color:var(--color-ink-on-black)]"
         >
           <span className="text-[color:var(--color-red)]">&lt;</span>
           Akshaya
           <span className="text-[color:var(--color-red)]">/&gt;</span>
         </motion.h1>
 
-        {/* Polished Personal Statement Paragraphs (Same size as "Hi there", text-lg sm:text-xl) */}
+        {/* Personal Statement Paragraphs */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.25 }}
-          className="mt-8 space-y-4 text-lg sm:text-xl font-normal text-[color:var(--color-white-soft)] leading-relaxed max-w-3xl"
+          className="mt-7 space-y-5 text-sm sm:text-base font-normal tracking-[0.03em] text-[color:var(--color-white-soft)] leading-[1.65] max-w-2xl"
         >
           <p>
             Currently, I live in Bhopal as a final-year student at VIT University. I love building some of the hundreds of ideas that cross my mind every day.
@@ -52,19 +44,19 @@ export function Hero() {
             I&rsquo;ve featured a few of them in the{" "}
             <Link
               href="/projects"
-              className="font-bold text-white underline decoration-[color:var(--color-red)] underline-offset-4 hover:text-[color:var(--color-red-text)] transition-colors"
+              className="text-white underline decoration-[color:var(--color-red)] underline-offset-4 hover:text-[color:var(--color-red-text)] transition-colors"
             >
               projects section
             </Link>{" "}
             of my portfolio — if you&rsquo;re interested, do check them out!
           </p>
-          <div className="pt-2 text-[color:var(--color-muted-on-black)] font-mono text-sm sm:text-base space-y-1">
-            <p>Got an idea? Let's talk.</p>
+          <div className="pt-3 text-[color:var(--color-muted-on-black)] font-mono text-xs sm:text-sm tracking-[0.03em] leading-[1.6] space-y-1.5">
+            <p>Got an idea? Let&apos;s talk.</p>
             <p>
               You can{" "}
               <a
                 href="mailto:connect.akshayaverma@gmail.com"
-                className="text-white underline underline-offset-4 hover:opacity-80 transition-opacity font-semibold"
+                className="text-white underline underline-offset-4 hover:opacity-80 transition-opacity"
               >
                 send me a message here &rarr;
               </a>
@@ -72,53 +64,45 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Page Shortcut Buttons */}
+        {/* Page Shortcut Links */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-12 flex flex-wrap items-center gap-4"
+          className="mt-10 flex flex-wrap items-center gap-6"
         >
           <Link
             href="/projects"
-            className="group relative inline-flex items-center gap-3 border border-[color:var(--color-hairline-on-black)] bg-[color:var(--color-black-soft)] px-6 py-4 text-nav text-[color:var(--color-ink-on-black)] transition-all duration-300 hover:border-white hover:bg-black hover:text-white"
+            className="group inline-flex items-center gap-2 py-1 text-xs font-normal tracking-[0.08em] text-[color:var(--color-ink-on-black)] transition-colors duration-200 hover:text-white"
           >
-            {/* Pixel Corner Accents */}
-            <span className="absolute -top-1 -left-1 h-1.5 w-1.5 bg-transparent group-hover:bg-white transition-colors" />
-            <span className="absolute -top-1 -right-1 h-1.5 w-1.5 bg-transparent group-hover:bg-white transition-colors" />
-            <span className="absolute -bottom-1 -left-1 h-1.5 w-1.5 bg-transparent group-hover:bg-white transition-colors" />
-            <span className="absolute -bottom-1 -right-1 h-1.5 w-1.5 bg-transparent group-hover:bg-white transition-colors" />
-
-            <span className="font-mono text-xs text-[color:var(--color-muted-on-black)] group-hover:text-white">[</span>
-            <span>EXPLORE PROJECTS</span>
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
+            <span>
+              EXPLORE{" "}
+              <span className="transition-colors duration-200 group-hover:text-[color:var(--color-red-text)]">
+                PROJECTS
+              </span>
+              .
+            </span>
+            <span className="opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-1">
               &rarr;
             </span>
-            <span className="font-mono text-xs text-[color:var(--color-muted-on-black)] group-hover:text-white">]</span>
           </Link>
 
           <Link
             href="/coding"
-            className="group relative inline-flex items-center gap-3 border border-transparent px-5 py-4 text-nav text-[color:var(--color-muted-on-black)] transition-all duration-300 hover:text-[color:var(--color-ink-on-black)]"
+            className="group inline-flex items-center gap-2 py-1 text-xs font-normal tracking-[0.08em] text-[color:var(--color-muted-on-black)] transition-colors duration-200 hover:text-[color:var(--color-ink-on-black)]"
           >
-            <span>VIEW CREDENTIALS</span>
-            <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity">
+            <span>
+              VIEW{" "}
+              <span className="transition-colors duration-200 group-hover:text-[color:var(--color-red-text)]">
+                CREDENTIALS
+              </span>
+              .
+            </span>
+            <span className="text-white opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-1">
               &rarr;
             </span>
           </Link>
         </motion.div>
-      </div>
-
-      {/* Bottom Hero Metadata Bar */}
-      <div className="hairline-top pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-6 text-meta text-[color:var(--color-muted-on-black)]">
-          <span>LOC: BHOPAL, INDIA</span>
-          <span className="text-[color:var(--color-red)]">■</span>
-          <span>STATUS: AVAILABLE FOR SELECT OPPORTUNITIES</span>
-        </div>
-        <div className="text-meta text-[color:var(--color-muted-on-black)] font-mono text-xs">
-          STACK: REACT / NEXT.JS / TYPESCRIPT / NODE
-        </div>
       </div>
     </section>
   );
