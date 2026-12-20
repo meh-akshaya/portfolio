@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 
 interface Project {
   number: string;
@@ -19,12 +19,12 @@ const PROJECTS_DATA: Project[] = [
     title: "CYBERSEC RAG",
     category: "Security-First RAG Platform for Cybersecurity Engineering | Full Stack",
     description:
-      "A security-first modular monolith built with FastAPI, PostgreSQL 16 + pgvector, Redis, and Next.js 15 — engineered to resist cross-user data leakage, indirect prompt injection, RAG poisoning, and secret exposure.",
+      "FastAPI, PostgreSQL 16 + pgvector, Redis, and Next.js 15 platform built to resist cross-user leakage, indirect prompt injection, and secret exposure.",
     bullets: [
-      "Implemented SQL-pre-filtered hybrid RAG combining pgvector HNSW cosine search (BAAI/bge-small-en-v1.5) and PostgreSQL tsvector GIN search via Reciprocal Rank Fusion and CrossEncoder reranking",
-      "Hardened auth and sessions with Argon2id password hashing, algorithm-pinned HS256 JWTs, Redis JTI revocation, and SHA-256 refresh token family rotation with reuse detection",
-      "Added indirect prompt injection detection with multi-chunk boundary scanning and automatic quarantine, plus <untrusted_document_chunk> context framing and [C#] citation ID verification",
-      "Built end-to-end DLP secret redaction across ingested chunks, SSE streaming responses (with holdback buffering), retrieval logs, citations, and structured error logs",
+      "Hybrid RAG: pgvector HNSW + PostgreSQL GIN via RRF and CrossEncoder reranking.",
+      "Auth: Argon2id, pinned HS256 JWTs, Redis JTI revocation & refresh-token rotation.",
+      "Injection defense: multi-chunk scanning, auto-quarantine & [C#] citation checks.",
+      "End-to-end DLP redaction across chunks, SSE streams, logs & citations.",
     ],
     tags: [
       "Python",
@@ -46,13 +46,12 @@ const PROJECTS_DATA: Project[] = [
     title: "PERSONA",
     category: "Privacy-Focused Anonymous Community Platform | Full Stack",
     description:
-      "A full-stack community platform built with React, Node.js/Express REST API, PostgreSQL, and Prisma with JWT authentication and content validation.",
+      "Anonymous discussion platform with React, Node.js/Express, PostgreSQL, Prisma, JWT auth, and server-side privacy validation.",
     bullets: [
-      "Built and deployed a full-stack community platform with a React frontend and Node.js/Express REST API backend",
-      "Modeled posts, threaded discussions, reactions, and trust scoring with PostgreSQL and Prisma",
-      "Implemented JWT authentication and authorization checks to protect user identity and restrict access to resources",
-      "Hardened the API with rate limiting, Helmet security headers, and Prisma field-level selection to limit abuse and data exposure",
-      "Added server-side content validation that detects emails, phone numbers, and personal links before persistence",
+      "Privacy-leak filter blocks emails, phone numbers & personal links before storage.",
+      "API hardening with auth checks, Prisma field selection & rate limiting.",
+      "JWT authentication and Helmet security headers protecting sessions.",
+      "Persistent anonymous identities with trust scoring for reputation.",
     ],
     tags: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "JWT"],
     liveUrl: "https://persona.akshayaverma.dev/",
@@ -63,12 +62,11 @@ const PROJECTS_DATA: Project[] = [
     title: "BREAKCASE",
     category: "Secure Code Execution & Counterexample Testing Platform | Full Stack",
     description:
-      "A competitive programming platform that compiles submitted C++17 programs in controlled child processes and generates counterexamples.",
+      "Sandboxed C++17 execution and counterexample generator built with React, TypeScript, Node.js/Express, and Prisma.",
     bullets: [
-      "Built a full-stack platform with a React and TypeScript frontend and a Node.js/Express backend that generates counterexamples to expose incorrect logic in C++17 solutions",
-      "Developed a server-side service that compiles submitted programs and evaluates generated inputs through controlled Node.js child processes",
-      "Enforced execution timeouts and output limits to prevent runaway execution and uncontrolled output",
-      "Validated inputs and applied resource constraints to test submissions safely against malformed, excessive, and adversarial inputs",
+      "Sandboxed untrusted C++17 code via controlled Node.js child processes.",
+      "Enforced execution timeouts, output limits & strict input validation.",
+      "Automated counterexamples to catch bugs in flawed solutions.",
     ],
     tags: [
       "React",
@@ -84,10 +82,17 @@ const PROJECTS_DATA: Project[] = [
 ];
 
 export function Projects() {
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+
+  const toggleProject = (number: string) => {
+    setExpanded((prev) => ({ ...prev, [number]: !prev[number] }));
+  };
+
   return (
-    <section id="projects" className="py-20 hairline-top">
-      {/* Section Header */}
-      <div className="flex items-center justify-between mb-16">
+    <section id="projects" className="py-12 sm:py-16">
+      <div className="max-w-4xl mx-auto">
+        {/* Section Header */}
+        <div className="flex items-center justify-between mb-12">
         <div>
           <p className="text-meta text-[color:var(--color-muted-on-black)] mb-2 font-mono">
             <span className="text-[color:var(--color-red-text)]">01</span> &bull; SELECTED WORK
@@ -102,11 +107,15 @@ export function Projects() {
       </div>
 
       {/* Projects List */}
-      <div className="flex flex-col border-b border-[color:var(--color-hairline-on-black)]">
-        {PROJECTS_DATA.map((project) => (
+      <div className="flex flex-col space-y-6">
+        {PROJECTS_DATA.map((project) => {
+          const isOpen = !!expanded[project.number];
+          const detailsId = `project-details-${project.number}`;
+
+          return (
           <div
             key={project.number}
-            className="group border-t border-[color:var(--color-hairline-on-black)] py-10 transition-colors duration-300"
+            className="group rounded-xl border border-[color:var(--color-hairline-on-black)] bg-[#121212] p-6 sm:p-8 transition-colors duration-200 hover:border-white/25"
           >
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
               {/* Project Identity & Number (Title redirects to Live Demo) */}
@@ -122,9 +131,9 @@ export function Projects() {
                     className="inline-block group/title"
                     title={`Open Live Demo (${project.liveUrl})`}
                   >
-                    <h3 className="text-display-md text-[color:var(--color-white-soft)] tracking-tight transition-all duration-300 ease-out group-hover/title:scale-[1.01] group-hover/title:text-white group-hover/title:underline underline-offset-4 origin-left flex items-center gap-2.5">
+                    <h3 className="text-display-md text-[color:var(--color-white-soft)] tracking-tight transition-all duration-200 ease-out group-hover/title:scale-[1.01] group-hover/title:text-[color:var(--color-red-text)] group-hover/title:underline underline-offset-4 origin-left flex items-center gap-2.5">
                       <span>{project.title}</span>
-                      <span className="text-sm text-[color:var(--color-muted-on-black)] group-hover/title:text-white transition-colors">
+                      <span className="text-sm text-[color:var(--color-muted-on-black)] group-hover/title:text-[color:var(--color-red-text)] transition-colors">
                         ↗
                       </span>
                     </h3>
@@ -140,79 +149,119 @@ export function Projects() {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 self-end lg:self-center group/explore py-1 px-3 border border-[color:var(--color-hairline-on-black)] bg-black hover:border-white transition-all"
+                className="flex items-center gap-2 self-end lg:self-center group/explore py-1 transition-colors"
                 title={`Explore GitHub Repo (${project.githubUrl})`}
               >
-                <span className="text-meta font-mono text-xs text-[color:var(--color-muted-on-black)] group-hover/explore:text-white transition-colors">
+                <span className="text-meta font-mono text-xs text-[color:var(--color-muted-on-black)] group-hover/explore:text-[color:var(--color-red-text)] transition-colors">
                   EXPLORE REPO
                 </span>
-                <span className="text-xl text-[color:var(--color-muted-on-black)] group-hover/explore:text-white transition-transform duration-300 group-hover/explore:translate-x-1.5">
+                <span className="text-base text-[color:var(--color-muted-on-black)] group-hover/explore:text-[color:var(--color-red-text)] transition-transform duration-200 group-hover/explore:translate-x-1">
                   &rarr;
                 </span>
               </a>
             </div>
 
-            {/* Description & Tech Tags */}
-            <div className="mt-6 pl-0 sm:pl-16 max-w-3xl">
+            {/* Clickable summary line that toggles sub-bullets */}
+            <div className="mt-5 pl-0 sm:pl-16 max-w-3xl">
               {project.description && (
-                <p className="text-body text-[color:var(--color-muted-on-black)] group-hover:text-[color:var(--color-white-soft)] transition-colors leading-relaxed mb-4">
-                  {project.description}
-                </p>
-              )}
-
-              {project.bullets && project.bullets.length > 0 && (
-                <ul className="space-y-2.5 mb-5">
-                  {project.bullets.map((bullet, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-3 text-sm text-[color:var(--color-muted-on-black)] group-hover:text-[color:var(--color-white-soft)] transition-colors leading-relaxed"
-                    >
-                      <span className="text-[color:var(--color-muted-on-black)] group-hover:text-[color:var(--color-red)] transition-colors select-none mt-1.5 text-[10px]">
-                        ■
-                      </span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {/* Tech Stack Pills */}
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="border border-[color:var(--color-hairline-on-black)] bg-black px-2.5 py-1 text-xs font-mono text-[color:var(--color-muted-on-black)] transition-colors group-hover:border-[color:var(--color-white-soft)] group-hover:text-white"
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => toggleProject(project.number)}
+                    aria-expanded={isOpen}
+                    aria-controls={detailsId}
+                    className="group/toggle w-full text-left flex items-start gap-3 text-body text-[color:var(--color-muted-on-black)] hover:text-[color:var(--color-white-soft)] transition-colors duration-150 leading-relaxed"
                   >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+                    <span className="shrink-0 font-mono text-sm mt-1 text-[color:var(--color-muted-on-black)] group-hover/toggle:text-white transition-colors">
+                      {isOpen ? "−" : "+"}
+                    </span>
+                    <span>{project.description}</span>
+                  </button>
+                  {!isOpen && (
+                    <button
+                      type="button"
+                      onClick={() => toggleProject(project.number)}
+                      aria-expanded={isOpen}
+                      aria-controls={detailsId}
+                      className="mt-2 ml-6 font-mono text-[12px] tracking-[0.06em] uppercase text-[color:var(--color-muted-on-black)] hover:text-[color:var(--color-red-text)] hover:underline underline-offset-4 transition-colors"
+                    >
+                      read more
+                    </button>
+                  )}
+                </div>
+              )}
 
-              {/* Quick Action Links: Live Demo & GitHub Repo */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-xs text-white border border-white/30 bg-white/10 px-3.5 py-1.5 hover:bg-white hover:text-black transition-all flex items-center gap-1.5"
-                >
-                  <span>LIVE DEMO</span>
-                  <span>↗</span>
-                </a>
+              <div
+                id={detailsId}
+                aria-hidden={!isOpen}
+                inert={!isOpen ? true : undefined}
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                  isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="mt-4 pl-6">
+                    {project.bullets && project.bullets.length > 0 && (
+                      <ul className="space-y-2 mb-5">
+                        {project.bullets.map((bullet, idx) => (
+                          <li
+                            key={idx}
+                            className="group/line flex items-start gap-3 text-sm text-[color:var(--color-muted-on-black)] hover:text-[color:var(--color-white-soft)] transition-colors duration-150 leading-relaxed"
+                          >
+                            <span className="text-[color:var(--color-muted-on-black)] group-hover/line:text-white transition-colors duration-150 select-none">
+                              &bull;
+                            </span>
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-xs text-[color:var(--color-muted-on-black)] border border-[color:var(--color-hairline-on-black)] bg-black px-3.5 py-1.5 hover:border-white hover:text-white transition-all flex items-center gap-1.5"
-                >
-                  <span>GITHUB REPO</span>
-                  <span>↗</span>
-                </a>
+                    {/* Tech Stack */}
+                    <p className="mt-4 text-xs font-mono text-[color:var(--color-muted-on-black)] leading-relaxed">
+                      {project.tags.join(" · ")}
+                    </p>
+
+                    {/* Quick Action Links: Live Demo & GitHub Repo */}
+                    <div className="mt-5 flex flex-wrap items-center gap-6">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-xs text-white hover:text-[color:var(--color-red-text)] transition-colors flex items-center gap-1.5"
+                      >
+                        <span>LIVE DEMO</span>
+                        <span>↗</span>
+                      </a>
+
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-xs text-[color:var(--color-muted-on-black)] hover:text-[color:var(--color-red-text)] transition-colors flex items-center gap-1.5"
+                      >
+                        <span>GITHUB REPO</span>
+                        <span>↗</span>
+                      </a>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleProject(project.number)}
+                      aria-expanded={isOpen}
+                      aria-controls={detailsId}
+                      className="mt-5 font-mono text-[12px] tracking-[0.06em] uppercase text-[color:var(--color-muted-on-black)] hover:text-[color:var(--color-red-text)] hover:underline underline-offset-4 transition-colors"
+                    >
+                      show less
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
+      </div>
       </div>
     </section>
   );
